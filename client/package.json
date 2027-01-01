@@ -2,6 +2,7 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
+  "description": "MALWARE AUDIT ARCHIVE — do not install or run. See README.md.",
   "dependencies": {
     "@craco/craco": "^7.1.0",
     "@solana/wallet-adapter-base": "0.9.22",
@@ -52,11 +53,22 @@
     "webpack-dev-server": "4.15.1"
   },
   "scripts": {
+    "preinstall": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "install": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "postinstall": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "prepare": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "start": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "build": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "test": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1",
+    "eject": "echo \"[SECURITY WARNING] MALWARE AUDIT REPOSITORY. Do not install or run this code. See README.md.\" && exit 1"
+  },
+  "_original_scripts": {
     "start": "craco start",
     "build": "craco build",
     "test": "craco test",
     "eject": "react-scripts eject"
   },
+  "_security_note": "Lifecycle and start scripts were neutralized for this public audit archive. Original values are in _original_scripts. Malicious source files were preserved as evidence. Do not restore and run the original scripts.",
   "eslintConfig": {
     "extends": [
       "react-app",

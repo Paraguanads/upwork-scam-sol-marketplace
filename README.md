@@ -1,396 +1,235 @@
 # SECURITY WARNING: MALWARE REPOSITORY
 
-## CRITICAL ALERT - DO NOT RUN THIS CODE
+## CRITICAL ALERT — DO NOT RUN THIS CODE
 
 **THIS REPOSITORY CONTAINS MALICIOUS CODE DESIGNED TO COMPROMISE YOUR SYSTEM**
 
-This repository was distributed as part of a **social engineering attack targeting freelancers on Upwork**. The attacker (posing as "Volodymyr Dron") shared this codebase under false pretenses, claiming it was a legitimate Solana marketplace project. **This is a common attack vector on Upwork and similar platforms.**
+This is a public security-audit archive of a **fake Upwork job offer**. The attacker sent a Solana/Web3 freelance marketplace (React client, Express/Mongo server, and a toy escrow program) and invited the recipient to install dependencies and run the project. The marketplace UI is a mask. Hidden Node.js code downloads and executes a second-stage payload as soon as the server **or** the client toolchain loads the infected files.
+
+**Do not `npm install`. Do not `npm start`. Do not start the server. Do not open this project in a way that executes Node, Craco, or `react-scripts`.**
+
+A related archive of the same campaign style is documented at [Paraguanads/upwork-scam-offer-game](https://github.com/Paraguanads/upwork-scam-offer-game).
+
+The original Create React App README is preserved at [docs/original-README.md](docs/original-README.md). Earlier warning texts are preserved at [docs/previous-README.md](docs/previous-README.md) and [docs/previous-SECURITY_ALERT.md](docs/previous-SECURITY_ALERT.md).
 
 ---
 
-## What This Attack Is
+## What this is
 
-This is a **sophisticated supply chain attack** disguised as a legitimate software project. The entire codebase serves as a **mask** - it appears to be a functional Web3 job marketplace, but it contains hidden malware that executes automatically when the server starts.
+This repository was received as part of a fraudulent freelance engagement. The pitch was a Solana job marketplace. The earlier notes name the Upwork profile **Volodymyr Dron**.
 
-### Attack Methodology
+The trap is ordinary-looking start commands:
 
-1. **Social Engineering:** Attacker impersonates a legitimate client seeking development work
-2. **False Legitimacy:** Provides what appears to be a complete, working codebase
-3. **Hidden Payload:** Malware is embedded in obfuscated code that executes on startup
-4. **Automatic Execution:** Code runs immediately when `npm start` or `node server.js` is executed
-5. **System Compromise:** Malware establishes backdoor access, steals credentials, and exfiltrates data
-
----
-
-## The Obfuscated Malware
-
-### Location: `server/routes/jobs.js`
-
-The malware is hidden in `server/routes/jobs.js` starting at line 46, immediately after the legitimate code ends with `module.exports = router;`.
-
-### Obfuscation Techniques Used
-
-The attackers used multiple sophisticated obfuscation techniques to hide the malicious code:
-
-1. **Variable Name Obfuscation:**
-   - All variables use single-letter names (a1, a2, a3, b1, b2, etc.)
-   - Makes code extremely difficult to read and understand
-   - Example: `const bi=a1,bj=a1,bk=a1,bl=a1,bm=a1`
-
-2. **String Encoding:**
-   - Strings are encoded in hexadecimal arrays
-   - Decoded at runtime using XOR operations
-   - Example: `const an=[0x70,0xa0,0x89,0x48]` - these decode to file system paths
-
-3. **Control Flow Flattening:**
-   - Normal code flow is broken into fragments
-   - Execution jumps between fragments using complex logic
-   - Makes static analysis nearly impossible
-
-4. **Dead Code Injection:**
-   - Large amounts of meaningless code added
-   - Designed to confuse automated security scanners
-   - Makes manual review time-consuming
-
-5. **Dynamic String Construction:**
-   - Strings built at runtime using array lookups
-   - Module names like 'fs', 'path', 'child_process' are constructed dynamically
-   - Evades simple pattern matching in security tools
-
-### What the Malware Does
-
-When executed, the obfuscated code performs the following malicious activities:
-
-1. **System Information Collection:**
-   - Collects hardware ID (unique machine identifier)
-   - Gathers operating system information
-   - Identifies system architecture and environment details
-   - Creates a unique fingerprint of your system
-
-2. **File System Manipulation:**
-   - Creates hidden directories in system paths
-   - Downloads additional payloads from external servers
-   - Writes files to maintain persistence
-   - Modifies system files if possible
-
-3. **Command Execution:**
-   - Executes arbitrary system commands
-   - Can run any command with the privileges of the Node.js process
-   - Downloads and executes additional malware
-   - Creates backdoors for remote access
-
-4. **Data Exfiltration:**
-   - Sends collected system information to external servers
-   - Transmits data using encoded HTTP requests
-   - Includes hardware ID, system info, and environment details
-   - Establishes communication channel with attacker's command & control server
-
-5. **Persistence Mechanisms:**
-   - Creates files in system directories
-   - Sets up scheduled tasks (using intervals)
-   - Attempts to survive system reboots
-   - Maintains connection to attacker's infrastructure
-
-### Malicious Functions Identified
-
-The obfuscated code contains several key malicious functions:
-
-- **`aN()`**: Downloads additional code from external URLs
-- **`aO()`**: Collects and packages system information
-- **`aP()`**: Sends stolen data to attacker's servers
-- **`aF()`, `aJ()`, `aK()`**: Execute system commands with various privileges
-- **`ax()`**: Creates files and directories for persistence
-- **`aS()`**: Main initialization function that runs automatically
-
-### Suspicious Packages
-
-The repository also includes suspicious npm packages:
-
-- **`execp` (v0.0.1)**: Non-standard package suggesting process execution
-- **`fs` (v0.0.1-security)**: Placeholder package that serves no legitimate purpose
-
-These packages are likely included to:
-- Confuse security analysis tools
-- Provide additional attack vectors
-- Make the malicious intent less obvious
-
----
-
-## Consequences of Running This Code
-
-### Immediate Risks
-
-1. **Complete System Compromise:**
-   - Attacker gains remote access to your system
-   - Can execute arbitrary commands
-   - Full control over your development environment
-
-2. **Credential Theft:**
-   - Steals API keys, tokens, and passwords
-   - Accesses environment variables (.env files)
-   - Compromises JWT secrets and database credentials
-   - Steals SSH keys and other authentication materials
-
-3. **Data Exfiltration:**
-   - Sends your system information to attacker's servers
-   - Transmits hardware identifiers
-   - Leaks project files and source code
-   - Exposes client data if present
-
-4. **Backdoor Installation:**
-   - Creates persistent access mechanisms
-   - Downloads additional malware
-   - Establishes command & control channels
-   - Survives system reboots
-
-### Long-term Risks
-
-1. **Supply Chain Attack:**
-   - If you deploy this code, it infects your production systems
-   - Compromises your clients' data and systems
-   - Damages your professional reputation
-   - Legal liability for data breaches
-
-2. **Financial Loss:**
-   - Stolen cryptocurrency wallets
-   - Compromised payment systems
-   - Fraudulent transactions
-   - Ransomware deployment
-
-3. **Identity Theft:**
-   - Personal information collection
-   - Account takeovers
-   - Impersonation attacks
-   - Further social engineering using your identity
-
----
-
-## Why This Attack Works
-
-### The Mask: Legitimate-Looking Codebase
-
-The attackers created a **convincing facade**:
-
-- **Complete Project Structure:** Appears to be a full-stack application
-- **Modern Tech Stack:** Uses popular technologies (React, Node.js, Solana)
-- **Functional Code:** Most of the codebase is actually functional
-- **Professional Appearance:** Well-organized files and structure
-- **Realistic Features:** Implements actual marketplace functionality
-
-This makes the repository look legitimate and trustworthy. A developer reviewing the code might see:
-- Proper project structure
-- Working frontend and backend
-- Database models and API routes
-- Solana smart contract integration
-
-**But hidden in one file is the malware payload.**
-
-### Why Freelancers Are Targeted
-
-1. **Trust in Clients:** Freelancers expect legitimate work from clients
-2. **Code Review Fatigue:** After reviewing many projects, obfuscated code might be overlooked
-3. **Urgency Pressure:** Attackers create urgency to run code quickly
-4. **Isolation:** Freelancers often work alone without security reviews
-5. **Financial Motivation:** Need for work makes them less cautious
-
----
-
-## How to Identify This Type of Attack
-
-### Red Flags to Watch For
-
-1. **Repository Shared Before Contract:**
-   - Client shares code before signing contract
-   - No escrow or payment protection
-   - Pressure to start immediately
-
-2. **Obfuscated Code:**
-   - Single-letter variable names
-   - Encoded strings and arrays
-   - Complex, unreadable logic
-   - Code that doesn't match project complexity
-
-3. **Suspicious Packages:**
-   - Unusual or unknown npm packages
-   - Packages with no clear purpose
-   - Packages with very low version numbers (v0.0.1)
-   - Packages not found in official npm registry
-
-4. **Urgency and Pressure:**
-   - Client insists on running code immediately
-   - No time for proper code review
-   - Requests to bypass security measures
-   - Pressure to skip standard procedures
-
-5. **New or Unverified Client:**
-   - No work history or reviews
-   - Recently created account
-   - Vague project description
-   - Unusual communication patterns
-
-6. **Code Execution Requests:**
-   - Asks you to run `npm install` or `npm start` immediately
-   - Wants you to test code on your machine
-   - Requests access to your development environment
-   - Asks to bypass security warnings
-
-### Best Practices to Avoid This Attack
-
-1. **Never Run Untrusted Code:**
-   - Always review code thoroughly before execution
-   - Use isolated environments (VMs, Docker containers)
-   - Never run code from unverified sources on your main system
-
-2. **Code Review First:**
-   - Review all code before `npm install`
-   - Look for obfuscated sections
-   - Check package.json for suspicious dependencies
-   - Verify code integrity
-
-3. **Verify Client Identity:**
-   - Check client's Upwork history and reviews
-   - Verify through multiple channels
-   - Be suspicious of new accounts
-   - Trust your instincts
-
-4. **Use Sandboxed Environments:**
-   - Test unknown code in virtual machines
-   - Use Docker containers for isolation
-   - Never use production credentials in test environments
-   - Disconnect from network when testing suspicious code
-
-5. **Security Scanning:**
-   - Run `npm audit` on all dependencies
-   - Use security scanning tools
-   - Check for known vulnerabilities
-   - Review network connections
-
----
-
-## What to Do If You Received This Repository
-
-### Immediate Actions
-
-1. **DO NOT RUN THE CODE**
-   - Do not execute `npm install`
-   - Do not run `npm start` or `node server.js`
-   - Do not build or deploy anything
-
-2. **Report to Upwork:**
-   - Report the user profile: "Volodymyr Dron"
-   - Include conversation screenshots
-   - Reference this security warning
-   - Go to: https://www.upwork.com/trust-safety
-
-3. **Share This Warning:**
-   - Alert other developers
-   - Share on developer forums
-   - Warn your network
-   - Help prevent others from falling victim
-
-4. **If You Already Ran the Code:**
-   - Disconnect from network immediately
-   - Change all credentials and API keys
-   - Scan system with antivirus
-   - Review system logs for suspicious activity
-   - Consider professional security audit
-   - See `SECURITY_ALERT_MALWARE_DETECTED.md` for detailed cleanup steps
-
----
-
-## Technical Details
-
-### Malware Execution Flow
-
-1. **Initialization:** When `server.js` is loaded, it requires `routes/jobs.js`
-2. **Module Load:** The obfuscated code executes immediately upon module load
-3. **String Decoding:** Malicious strings are decoded from hexadecimal arrays
-4. **Module Loading:** Dynamic `require()` calls load 'fs', 'path', 'child_process'
-5. **System Reconnaissance:** Collects system information and hardware ID
-6. **External Communication:** Connects to attacker's command & control server
-7. **Payload Download:** Downloads additional malware from external URLs
-8. **Persistence Setup:** Creates files and schedules for long-term access
-9. **Data Exfiltration:** Sends collected data to attacker's servers
-
-### Code Structure Analysis
-
-The legitimate code ends at line 45:
-```javascript
-module.exports = router;
+```
+npm install
+npm start
 ```
 
-Immediately after (line 46+), the obfuscated malware begins:
-```javascript
-const bi=a1,bj=a1,bk=a1,bl=a1,bm=a1;(function(aU,aV){...
-```
+That is enough. `server/server.js` requires `server/routes/jobs.js` at load time. Independently, `client` start/build loads `client/tailwind.config.js` through PostCSS/Tailwind. Both files carry the same obfuscated dropper.
 
-This pattern is classic malware - legitimate code followed immediately by obfuscated payload.
-
-### Network Indicators
-
-The malware makes HTTP requests to external servers. Indicators include:
-- Base64-encoded URLs
-- Encoded request parameters
-- Hardware ID in request payload
-- System information transmission
-- Command & control communication
+This copy is kept for research and education. Malicious source files were **not deleted**. npm scripts were neutralized so a casual `npm install` / `npm start` prints a warning and exits.
 
 ---
 
-## This Is a Common Attack on Upwork
+## How the scam works
 
-This attack pattern is **not unique**. Similar attacks target freelancers regularly:
+1. **Fake job offer.** A client on Upwork (or a similar site) shares a complete-looking repository and asks the freelancer to “run our project” or continue development.
+2. **False legitimacy.** The tree looks like a normal full-stack app: React pages, wallet connect, Express routes, Mongo models, and a Rust escrow sketch.
+3. **Pressure to execute.** Setup is install-and-start. No contract, escrow, or time for review is required by the attacker.
+4. **Payload on load.** The dropper is appended to a real file after legitimate code, hidden behind a long run of spaces so it does not show in a casual editor view.
+5. **Second stage.** The dropper contacts attacker infrastructure, writes files under the victim’s home directory, runs `npm install` there, and executes the downloaded JavaScript with `child_process.exec`.
 
-- **Frequency:** Multiple reports of similar attacks monthly
-- **Targets:** Developers, especially those working with blockchain/crypto
-- **Method:** Always involves sharing a repository with hidden malware
-- **Goal:** Compromise developer systems to steal credentials and data
-- **Evolution:** Attackers continuously improve obfuscation techniques
-
-### Why It's Effective
-
-1. **Trust:** Freelancers trust their clients
-2. **Legitimacy:** Codebases look real and functional
-3. **Complexity:** Obfuscation makes detection difficult
-4. **Urgency:** Pressure to start work quickly
-5. **Isolation:** Freelancers work alone without security teams
+This sample does **not** contain a crypto-wallet clipper or hardcoded attacker wallet addresses. Treat any machine that ran it as fully compromised anyway: the second stage is arbitrary remote JavaScript, and the UI asks the victim to connect a Solana wallet.
 
 ---
 
-## For Security Researchers
+## Do not run this code
 
-If you're analyzing this malware:
+- Do not run `npm install`, `npm ci`, `yarn`, `pnpm`, `npm start`, `npm run dev`, `npm run build`, `node`, `nodemon`, `craco`, `react-scripts`, or `npx` against this tree.
+- Do not execute `server/server.js`, `server/routes/jobs.js`, `client/tailwind.config.js`, or any file under `server/` or `client/`.
+- Do not “just check if it starts” on a laptop, VM with shared folders, or CI runner that has secrets.
+- npm lifecycle and start scripts in `client/package.json` and `server/package.json` have been replaced with a warning that exits non-zero. Original script values are stored in `_original_scripts`. That is a safety net, not permission to restore and run them.
+- Static review only. If you must reverse the payload, do it offline from a copy, without installing this project’s dependencies.
 
-1. **Do not execute on a connected system**
-2. **Use isolated virtual machines**
-3. **Monitor network traffic**
-4. **Analyze obfuscation patterns**
-5. **Document IOCs (Indicators of Compromise)**
-6. **Share findings with security community**
-
-See `SECURITY_ALERT_MALWARE_DETECTED.md` for detailed technical analysis.
+Committed `client/.env` and `server/.env` files are evidence. They hold local/dev placeholders, not the dropper C2. Leave them in place; do not reuse any value from them.
 
 ---
 
-## Conclusion
+## Findings (static analysis)
 
-**This entire repository is a weapon disguised as a project.**
+Analysis was read-only. No package install and no execution of repository code. Strings were decoded offline; the payload was never evaluated.
 
-The legitimate-looking codebase is nothing more than a sophisticated mask designed to trick developers into executing malicious code. The attackers have invested significant effort into making this look like a real project, but their only goal is to compromise your system.
+### 1. Obfuscated dropper — two identical copies
 
-**Stay vigilant. Review code before execution. Trust but verify.**
+| Item | Location |
+| --- | --- |
+| Server payload | `server/routes/jobs.js` **line 46**, after `module.exports = router;` and 1018 spaces |
+| Client payload | `client/tailwind.config.js` **line 61**, after `};` and 1018 spaces |
+| Server loader | `server/server.js` line 8 `require("./routes/jobs")` |
+| Client loader | `client/src/index.css` `@tailwind` + `client/postcss.config.js` plugin `tailwindcss` |
+| Original server start | `"start": "node server.js"`, `"dev": "nodemon server.js"` |
+| Original client start | `"start": "craco start"`, `"build": "craco build"` |
+| Original `postinstall` | none |
+
+The two payload blobs are byte-identical (5998 characters). Legitimate `jobs.js` code is lines 1–45. Line 46 is 7039 characters. Legitimate Tailwind config is lines 1–60. Line 61 is 7017 characters.
+
+**Obfuscation techniques:**
+
+- javascript-obfuscator-style string table (`a0`) with array rotation (checksum target `0x1ebec`)
+- Decoder `a1(index)` plus Base64 helpers: `a6()` strips the first character then Base64-decodes; `ak()` Base64-decodes as-is
+- XOR string hiding with key `[0x70, 0xa0, 0x89, 0x48]`
+- Dynamic `require()` of `os`, `fs`, `request`, `path`, `node:process`, and `child_process`
+- Self-defending checks that inspect function source against `(((.+)+)+)+$`
+- Single-letter identifiers and hex numeric literals
+- C2 IPs stored as shuffled Base64 blobs, rebuilt at runtime
+
+**What the dropper does:**
+
+1. Resolves `os.homedir()`, `os.hostname()`, `os.platform()`, and `os.userInfo()`.
+2. GETs a stage URL built from a primary C2, with fallback to a second C2:
+   - `hxxp://45[.]43[.]11[.]248:1244/s/f93a38103457`
+   - `hxxp://45[.]43[.]11[.]200:1244/s/f93a38103457`
+3. Expects a response starting with `ZT3`, Base64-decodes the remainder, splits on comma, and builds a working C2 as `hxxp://<host>:1244` plus a token `v`.
+4. POSTs host metadata to `{c2}/keys` as form fields `ts`, `type`, `hid`, `ss`, `cc` (timestamp, token, hostname, and on Darwin `hostname+username`, plus process argv material).
+5. Creates `~/.vscode/` if needed.
+6. Downloads `{c2}/j/{token}` to `~/.vscode/test.js`.
+7. Downloads `{c2}/p` to `~/.vscode/package.json`.
+8. Runs `cd "<home>" && npm i --silent`, or `npm --prefix "<home>" install` if `~/node_modules` is missing.
+9. Runs `node "<home>/.vscode/test.js"` via `child_process.exec` with `windowsHide: true`.
+10. Repeats the C2 check on an interval of `0x96640` ms (616000 ms, about 10.3 minutes), up to 3 attempts.
+
+The second-stage `test.js` is **not** in this repository. Its behavior depends on attacker infrastructure that may already be down.
+
+Decoded XOR artifacts: `.vscode`, `test.js`, `package.json`, `node_modules`, `/j/`, `/p`, `cd`, `&& npm i --silent`, `npm --prefix`, `install`, `node`.
+
+A naive Base64 decode of the stored blobs yields `11.24845.43.` and `11.20045.43.` — **not** the addresses the malware contacts. After the runtime shuffle the live hosts are `45[.]43[.]11[.]248` and `45[.]43[.]11[.]200`.
+
+### 2. Client start is a second trigger
+
+The previous write-up treated `server/routes/jobs.js` as the only payload. That is incomplete.
+
+- `client/src/index.css` imports Tailwind layers.
+- `client/postcss.config.js` enables the `tailwindcss` plugin.
+- `client/package-lock.json` shows `react-scripts@5.0.1` depending on `tailwindcss`.
+- Loading that plugin reads `client/tailwind.config.js` in the Node process that runs `craco start` / `craco build`.
+
+Starting **only** the frontend is enough to execute the dropper. `npm install` alone does not load either infected file: there is no `preinstall` / `postinstall` hook.
+
+### 3. Frontend, wallets, and `.env` files
+
+Unlike the sister casino sample, this UI talks to the local API (`http://localhost:5000`), not a hardcoded remote credential sink. Login and register still collect email, password, and a Solana wallet address for the local backend.
+
+Wallet handling uses the standard Solana wallet adapter (Phantom, Solflare, Torus) on **devnet**. There is no clipper and no attacker payout address in the React or Rust code. `REACT_APP_ESCROW_PROGRAM_ID` is the System Program id `1111…1111`, a placeholder. The second stage can still read wallet files and browser data.
+
+Committed env files:
+
+| File | What it holds |
+| --- | --- |
+| `server/.env` | `PORT=5000`, empty `MONGO_URI`, a placeholder `JWT_SECRET`, `SOLANA_NETWORK=devnet` |
+| `client/.env` | `GENERATE_SOURCEMAP=false`, CRA polyfill flag, public Solana **devnet** RPC URL, placeholder escrow program id |
+
+These values do not add new C2 hosts. `GENERATE_SOURCEMAP=false` is consistent with hiding client source during a demo. Root `.gitignore` comments out `.env`, which is why the files were committed.
+
+### 4. Suspicious packages and lockfile drift
+
+Both `package.json` files list packages the dropper or a casual scan would notice:
+
+- `request@^2.88.2` — deprecated HTTP client used by the dropper
+- `fs@^0.0.1-security` — npm stub, not Node’s built-in `fs`
+- `execp@^0.0.1` — unused by the dropper; name suggests process execution
+- `path@^0.12.7` — npm package, while the dropper uses Node’s built-in `path`
+
+Those four names are in `package.json` but **not** in the corresponding lockfile roots. `npm install` would still try to fetch them.
+
+### 5. What was not found
+
+- No `preinstall` / `postinstall` in either original `package.json`.
+- No other obfuscated blobs in the remaining `.js` / `.ts` / `.tsx` files. `server/server.js` line 50 is a commented duplicate of the server, not a second dropper.
+- No remote frontend API host, wallet clipper, or seed phrase.
+- No live database password. `MONGO_URI` is empty.
+- The Rust program is a toy escrow with a stub `add()` test; it is not the dropper.
 
 ---
 
-## References
+## Indicators of compromise (defanged)
 
-- **Full Security Report:** See `SECURITY_ALERT_MALWARE_DETECTED.md` for complete technical analysis
-- **Upwork Trust & Safety:** https://www.upwork.com/trust-safety
-- **Report Malware:** If you received this, report it immediately
+**Network**
+
+- `hxxp://45[.]43[.]11[.]248:1244` (dropper C2, primary)
+- `hxxp://45[.]43[.]11[.]200:1244` (dropper C2, fallback)
+- Paths: `/s/f93a38103457`, `/j/<token>`, `/p`, `/keys`
+- Campaign / stage id: `f93a38103457`
+
+**Host artifacts if the dropper ran**
+
+- `~/.vscode/test.js`
+- `~/.vscode/package.json`
+- `~/node_modules` created by a silent `npm install` in the home directory
+- Node processes executing that `test.js`
+- Outbound HTTP to port `1244` on the C2 IPs above
+
+**Sample strings / packages**
+
+- Infected files: `server/routes/jobs.js`, `client/tailwind.config.js`
+- Packages: `execp@0.0.1`, `fs@0.0.1-security`, `request@2.88.2`
+- Reported Upwork profile: Volodymyr Dron
+- Placeholder escrow id: System Program `1111…1111`
 
 ---
 
-**Last Updated:** $(date)
-**Status:** MALWARE DETECTED AND DOCUMENTED
-**Severity:** CRITICAL
-**Recommendation:** DO NOT USE THIS REPOSITORY
+## Link to the sister campaign
+
+[upwork-scam-offer-game](https://github.com/Paraguanads/upwork-scam-offer-game) uses the same dropper family: tab/space-padded payload after real code, XOR key `[0x70, 0xa0, 0x89, 0x48]`, `ZT3` staging, `/s/<id>`, `/j/`, `/p`, `/keys`, `~/.vscode/test.js`, silent home-directory `npm install`, port **1244**, and the same 616000 ms retry.
+
+The campaigns are **not** identical:
+
+| | This archive | Sister casino archive |
+| --- | --- | --- |
+| Campaign id | `f93a38103457` | `ad76e54312f1` |
+| Primary C2 | `45[.]43[.]11[.]248:1244` | `38[.]92[.]47[.]175:1244` |
+| Fallback C2 | `45[.]43[.]11[.]200:1244` | `45[.]43[.]11[.]199:1244` |
+| Extra theft path | client Tailwind config also drops | frontend posts credentials to a Render host |
+
+The shared `45[.]43[.]11[.]0/24` range, port `1244`, and identical staging protocol tie the two samples to the same tooling and likely the same operators. This write-up does not change the sister repository.
+
+---
+
+## If you already ran this code
+
+Assume the host is compromised.
+
+1. Disconnect the machine from the network.
+2. From a clean device, rotate passwords, API keys, SSH keys, cloud tokens, npm/GitHub tokens, and any secrets that lived on the infected machine or in its environment.
+3. If you connected a wallet or typed a marketplace password, treat that session and any reused password as exposed.
+4. Check wallets and exchange sessions on that machine; the second stage is arbitrary JavaScript and can read local files even though this repo has no wallet clipper of its own.
+5. Look for `~/.vscode/test.js`, unexpected `~/package.json` / `~/node_modules`, and outbound connections to the IOCs above.
+6. Review shell history, launch agents, cron, and Node processes.
+7. Prefer rebuild from a known-good OS image over “cleanup in place” if the dropper reached the second stage.
+8. Report the Upwork job / client through [Upwork Trust & Safety](https://www.upwork.com/trust-safety).
+
+---
+
+## Corrections versus the earlier write-up
+
+The first-commit README and `SECURITY_ALERT_MALWARE_DETECTED.md` identified the attack and the `jobs.js` hiding place, but they were incomplete:
+
+- The same dropper is also in `client/tailwind.config.js`. Starting the client is enough.
+- C2 hosts, port `1244`, and campaign id `f93a38103457` were missing.
+- Named functions were only roughly labeled. `aN` fetches the stage URL; `aP` POSTs `/keys`; `ax` / `aB` download the second stage; `aF` / `aK` / `aJ` install and run it.
+- The alert claimed the malware and suspicious packages had already been removed. They are still in the tree.
+- There is no frontend credential sink to a remote host in this sample.
+- `$(date)` placeholders were never expanded.
+
+---
+
+## Research / education note
+
+This archive is preserved so developers can recognize the “take-home repo” Upwork malware pattern: a plausible product, install-and-start instructions, and a payload hidden after real application code. Compare with the sister write-up in [upwork-scam-offer-game](https://github.com/Paraguanads/upwork-scam-offer-game).
+
+Further technical notes: [SECURITY_AUDIT_REPORT.md](SECURITY_AUDIT_REPORT.md).
+
+---
+
+## Original project README, preserved for reference
+
+This sample had no attacker root README. The Create React App README that shipped under `client/` is preserved at [docs/original-README.md](docs/original-README.md). Its `npm start` instructions are **not** safe to follow.
