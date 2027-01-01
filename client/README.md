@@ -1,3 +1,9 @@
+# SECURITY WARNING: do not run this client
+
+This folder is part of a malware audit archive. `npm start` / `craco start` can load the dropper in `tailwind.config.js`. See the repository root `README.md`. The original Create React App text is preserved below and in `docs/original-README.md`.
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

@@ -1,3 +1,9 @@
+# Previous security alert (preserved)
+
+This is the first-commit `SECURITY_ALERT_MALWARE_DETECTED.md`. It incorrectly stated that the malware had been removed. The payload is still present. Use [SECURITY_AUDIT_REPORT.md](../SECURITY_AUDIT_REPORT.md).
+
+---
+
 # SECURITY ALERT: MALWARE DETECTED
 
 ## CRITICAL: TARGETED ATTACK VIA SOCIAL ENGINEERING
